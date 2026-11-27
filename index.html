@@ -342,6 +342,26 @@
   .quality-card h3{font-size:17px;line-height:1.3;margin-bottom:9px;color:#145E4A;}
   .quality-card p{font-size:14px;line-height:1.45;color:#246753;}
 
+  /* ACHIEVEMENTS */
+  .achievements{background:var(--cream);}
+  .achievement-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;}
+  .achievement-card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .18s,box-shadow .18s;
+  }
+  .achievement-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px -18px rgba(11,37,69,.28);}
+  .achievement-preview{height:210px;display:grid;place-items:center;overflow:hidden;background:#FFFFFF;}
+  .achievement-preview img{width:100%;height:100%;object-fit:contain;padding:8px;}
+  .achievement-pdf{color:var(--blue);font-family:'Sora';font-weight:700;font-size:18px;}
+  .achievement-body{padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;flex:1;}
+  .achievement-college{color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
+  .achievement-body h3{color:var(--navy);font-size:17px;}
+  .achievement-year,.achievement-description{color:var(--muted);font-size:13.5px;}
+  .achievement-link{margin-top:auto;padding-top:12px;color:var(--blue);font-size:13.5px;font-weight:700;text-decoration:none;}
+  .achievement-link:hover{text-decoration:underline;}
+  .achievement-empty{grid-column:1/-1;padding:32px 24px;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted);text-align:center;}
+
   /* CONTACT BANNER */
   .cta-band{
     background:linear-gradient(120deg,var(--orange) 0%, var(--orange-dark) 100%);
@@ -456,6 +476,7 @@
       <a id="nav-how" href="#how">How to order</a>
       <a id="nav-why" href="#why">Why us</a>
       <a id="nav-quality" href="#quality">Quality</a>
+      <a id="nav-achievements" href="#achievements">Achievements</a>
       <a id="nav-contact" href="#contact">Contact</a>
     </nav>
     <div class="language-switcher" aria-label="Language switcher">
@@ -624,6 +645,17 @@
     </div>
   </div>
 </section>
+
+<section id="achievements" class="achievements">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Better learning. Better service.</span>
+      <h2>Achievements &amp; Certificates</h2>
+      <p>Academic milestones and certificates earned through learning at colleges and institutions.</p>
+    </div>
+    <div id="achievement-grid" class="achievement-grid"></div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -638,6 +670,7 @@
         <a id="footer-all-products" href="#products">All products</a>
         <a id="footer-how" href="#how">How to order</a>
         <a id="footer-why" href="#why">Why Elwell Hub</a>
+        <a href="#achievements">Achievements</a>
       </div>
       <div>
         <h5 id="footer-company">Company</h5>
@@ -1202,7 +1235,7 @@ const productDetails = {
 
 const translations = {
   en: {
-    nav: { home:'Home', products:'Products', how:'How to order', why:'Why us', quality:'Quality', contact:'Contact', cta:'Book a consultation' },
+    nav: { home:'Home', products:'Products', how:'How to order', why:'Why us', quality:'Quality', achievements:'Achievements', contact:'Contact', cta:'Book a consultation' },
     hero: {
       eyebrow:'Better health · Better life · Kigali-based service',
       title:'Choose better every day for <span>more energy and wellness.</span>',
@@ -1274,7 +1307,7 @@ const translations = {
     waPrefix:'Hello Elwell Hub, I would like to order '
   },
   rw: {
-    nav: { home:'Ahabanza', products:'Ibicuruzwa', how:'Uburyo bwo gutumiza', why:'Kuki Elwell Hub', quality:'Ubwiza', contact:'Twandikire', cta:'Bika ubujyanama' },
+    nav: { home:'Ahabanza', products:'Ibicuruzwa', how:'Uburyo bwo gutumiza', why:'Kuki Elwell Hub', quality:'Ubwiza', achievements:'Ibyagezweho', contact:'Twandikire', cta:'Bika ubujyanama' },
     hero: {
       eyebrow:'Ubuzima bwiza · Imibereho myiza · Serivisi iboneka i Kigali',
       title:'Hitamo neza buri munsi ugire <span>imbaraga nyinshi n’ubuzima bwiza.</span>',
@@ -1369,6 +1402,7 @@ function applyLanguage(lang){
   document.getElementById('nav-how').textContent = translations[lang].nav.how;
   document.getElementById('nav-why').textContent = translations[lang].nav.why;
   document.getElementById('nav-quality').textContent = translations[lang].nav.quality;
+  document.getElementById('nav-achievements').textContent = translations[lang].nav.achievements;
   document.getElementById('nav-contact').textContent = translations[lang].nav.contact;
   document.getElementById('nav-cta').textContent = translations[lang].nav.cta;
   document.getElementById('float-consult-label').textContent = translations[lang].nav.cta;
@@ -1520,6 +1554,100 @@ languageButtons.forEach(button => {
 
 setupFilters('en');
 applyLanguage('en');
+
+const certificates = [
+  {
+    title: 'Addressing Erectile Dysfunction',
+    college: "King's Health Partners",
+    year: '24 Nov 2026',
+    description: 'Certificate of completion.',
+    preview: 'certificates/certificate-addressing-erectile-dysfunction-preview.jpg',
+    file: 'certificates/certificate-addressing-erectile-dysfunction-6b05978a243119d81507ec65 (1).pdf'
+  },
+  {
+    title: 'Adult Cardiac Assessment: An Introduction',
+    college: "King's Health Partners",
+    year: '25 Nov 2026',
+    description: 'Certificate of completion.',
+    preview: 'certificates/certificate-adult-cardiac-assessment-preview.jpg',
+    file: 'certificates/certificate-adult-cardiac-assessment-an-introduction-6b0722d77f3099d5f10c5f8d.pdf'
+  },
+  {
+    title: 'Kidney Supportive Care and Advanced Care Planning',
+    college: "King's Health Partners",
+    year: '26 Nov 2026',
+    description: 'Certificate of completion.',
+    preview: 'certificates/certificate-kidney-supportive-care-preview.jpg',
+    file: 'certificates/certificate-kidney-supportive-care-and-advanced-care-planning-6b086cd6d691d83ecb0f8a4f.pdf'
+  },
+  {
+    title: 'CVD and Stroke Prevention: Essentials for Primary Care',
+    college: 'NCD Academy',
+    year: '19 Nov 2026',
+    description: 'Verified badge in cardiovascular disease and stroke prevention.',
+    preview: 'certificates/cvd-and-stroke-prevention-preview.jpg',
+    file: 'certificates/CVD and Stroke Prevention_ Essentials for Primary Care Badge (1).pdf'
+  },
+  {
+    title: 'Diabetes Care: Management in Primary Care',
+    college: 'NCD Academy',
+    year: '16 Nov 2026',
+    description: 'Verified badge in diabetes care and management.',
+    preview: 'certificates/diabetes-care-preview.jpg',
+    file: 'certificates/Diabetes Care_ Management in Primary Care Badge (2).pdf'
+  }
+];
+const achievementGrid = document.getElementById('achievement-grid');
+
+if (certificates.length === 0) {
+  const empty = document.createElement('p');
+  empty.className = 'achievement-empty';
+  empty.textContent = 'Certificates coming soon.';
+  achievementGrid.appendChild(empty);
+}
+
+certificates.forEach(certificate => {
+  const card = document.createElement('article');
+  card.className = 'achievement-card';
+
+  const preview = document.createElement('div');
+  preview.className = 'achievement-preview';
+  if (certificate.preview) {
+    const image = document.createElement('img');
+    image.src = certificate.preview;
+    image.alt = `${certificate.title} certificate`;
+    image.loading = 'lazy';
+    preview.appendChild(image);
+  } else {
+    const pdf = document.createElement('span');
+    pdf.className = 'achievement-pdf';
+    pdf.textContent = 'PDF CERTIFICATE';
+    preview.appendChild(pdf);
+  }
+
+  const body = document.createElement('div');
+  body.className = 'achievement-body';
+  const college = document.createElement('span');
+  college.className = 'achievement-college';
+  college.textContent = certificate.college;
+  const title = document.createElement('h3');
+  title.textContent = certificate.title;
+  const year = document.createElement('span');
+  year.className = 'achievement-year';
+  year.textContent = certificate.year;
+  const description = document.createElement('p');
+  description.className = 'achievement-description';
+  description.textContent = certificate.description;
+  const link = document.createElement('a');
+  link.className = 'achievement-link';
+  link.href = certificate.file;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.textContent = 'View certificate';
+  body.append(college, title, year, description, link);
+  card.append(preview, body);
+  achievementGrid.appendChild(card);
+});
 </script>
 
 </body>
