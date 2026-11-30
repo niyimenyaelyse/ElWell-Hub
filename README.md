@@ -3,7 +3,7 @@ health
 
 ## Publishing certificates
 
-The Achievements section is part of the home page (`index.html`), and the five certificates currently in the `certificates` folder are already listed there. To add another certificate:
+The Achievements section is part of the home page (`index.html`), and the eight unique certificates currently in the `certificates` folder are listed there. A duplicate Kidney Supportive Care PDF is kept in the folder but is not listed twice. To add another certificate:
 
 1. Copy the certificate PDF and a JPG image preview of its first page into the `certificates` folder. Use short filenames with no spaces, such as `nutrition-diploma-2024.pdf` and `nutrition-diploma-2024-preview.jpg`.
 2. Add an entry to the `certificates` array near the end of `index.html`, with the certificate's title, issuing institution, date, description, preview image, and PDF filename. For example:
@@ -22,6 +22,7 @@ The Achievements section is part of the home page (`index.html`), and the five c
      college: 'Another College',
      year: '2025',
      description: 'Completed public health studies.',
+     preview: 'certificates/public-health-certificate-2025-preview.jpg',
      file: 'certificates/public-health-certificate-2025.jpg'
    }
    ```
