@@ -417,7 +417,6 @@
   .foot-brand .dot{width:9px;height:9px;border-radius:50%;background:var(--orange);}
   .foot-brand img{width:30px;height:30px;border-radius:9px;object-fit:cover;}
   .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font-size:13px;color:#7E8FA8;flex-wrap:wrap;gap:12px;}
-  .disclaimer{font-size:12.5px;color:#6E80A0;line-height:1.7;max-width:900px;margin-top:16px;}
 
   /* FLOATING WHATSAPP */
   .float-wa{
@@ -744,6 +743,7 @@
       <div>
         <h5 id="footer-contact">Contact</h5>
         <a href="https://wa.me/250788877136" target="_blank" rel="noopener">WhatsApp +250 788 877 136</a>
+        <a href="mailto:ceo@elwellhub.rw">ceo@elwellhub.rw</a>
         <a id="footer-location" href="#contact">Kigali, Rwanda</a>
       </div>
       <div>
@@ -771,7 +771,6 @@
       <span id="footer-bottom-1">© 2026 Elwell Hub. Independent OQATA representative.</span>
       <span id="footer-bottom-2">Products made in partnership with Earth's Creation USA.</span>
     </div>
-    <p id="footer-disclaimer" class="disclaimer">Elwell Hub is an independent product website and is not the official website of OQATA Wellness Solutions. Product information has not been evaluated and is not intended to diagnose, treat, cure, or prevent any disease. Consult a healthcare professional before starting a new supplement.</p>
   </div>
 </footer>
 
@@ -1373,8 +1372,7 @@ const translations = {
       social:'Follow us',
       location:'Kigali, Rwanda',
       bottom1:'© 2026 Elwell Hub. Independent OQATA representative.',
-      bottom2:"Products made in partnership with Earth's Creation USA.",
-      disclaimer:'Elwell Hub is an independent product website and is not the official website of OQATA Wellness Solutions. Product information has not been evaluated and is not intended to diagnose, treat, cure, or prevent any disease. Consult a healthcare professional before starting a new supplement.'
+      bottom2:"Products made in partnership with Earth's Creation USA."
     },
     all:'All',
     buy:'Order via WhatsApp',
@@ -1454,8 +1452,7 @@ const translations = {
       social:'Dukurikire',
       location:'Kigali, Rwanda',
       bottom1:'© 2026 Elwell Hub. Ihagarariye OQATA ku giti cye.',
-      bottom2:'Ibicuruzwa bikozwe mu bufatanye na Earth\'s Creation USA.',
-      disclaimer:'Elwell Hub ni urubuga rwigenga ntiruri urubuga rwemewe rwa OQATA Wellness Solutions. Amakuru ku bicuruzwa ntabwo yagenzuwe kandi ntabwo agenewe kuvura, gukiza, cyangwa gukumira indwara. Jya kubaza umuganga mbere yo gutangira ibinyobwa cyangwa ibiyongera.'
+      bottom2:'Ibicuruzwa bikozwe mu bufatanye na Earth\'s Creation USA.'
     },
     all:'Byose',
     buy:'Tumiza kuri WhatsApp',
@@ -1566,7 +1563,6 @@ function applyLanguage(lang){
   document.getElementById('footer-location').textContent = translations[lang].footer.location;
   document.getElementById('footer-bottom-1').textContent = translations[lang].footer.bottom1;
   document.getElementById('footer-bottom-2').textContent = translations[lang].footer.bottom2;
-  document.getElementById('footer-disclaimer').textContent = translations[lang].footer.disclaimer;
 
   document.querySelectorAll('.language-switcher button').forEach(button => {
     button.classList.toggle('active', button.dataset.lang === lang);
