@@ -378,6 +378,20 @@
   .achievement-link:hover{text-decoration:underline;}
   .achievement-empty{grid-column:1/-1;padding:32px 24px;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted);text-align:center;}
 
+  /* PARTNERS */
+  .partners{background:var(--blue-light);}
+  .partners .section-head{max-width:760px;margin-left:auto;margin-right:auto;text-align:center;}
+  .partner-card{
+    max-width:340px;margin:0 auto;padding:12px;
+    display:flex;flex-direction:column;align-items:center;gap:18px;
+  }
+  .partner-card img{width:100%;max-width:220px;height:155px;object-fit:contain;}
+  .partner-link{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;text-decoration:none;}
+  .partner-link:focus-visible{outline:3px solid var(--orange);outline-offset:6px;border-radius:8px;}
+  .partner-card h3{color:var(--navy);font-size:20px;}
+  .partner-website{color:var(--blue);font-size:14px;font-weight:700;}
+  .partner-link:hover .partner-website{text-decoration:underline;}
+
   /* CONTACT BANNER */
   .cta-band{
     background:linear-gradient(120deg,var(--orange) 0%, var(--orange-dark) 100%);
@@ -510,6 +524,7 @@
       <a id="nav-why" href="#why">Why us</a>
       <a id="nav-quality" href="#quality">Quality</a>
       <a id="nav-achievements" href="#achievements">Achievements</a>
+      <a id="nav-partners" href="#partners">Partners</a>
       <a id="nav-contact" href="#contact">Contact</a>
     </nav>
     <div class="language-switcher" aria-label="Language switcher">
@@ -731,6 +746,23 @@
       <p>Academic milestones and certificates earned through learning at colleges and institutions.</p>
     </div>
     <div id="achievement-grid" class="achievement-grid"></div>
+  </div>
+</section>
+
+<section id="partners" class="partners">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker" id="partners-kicker">Working together</span>
+      <h2 id="partners-title">Our Partners</h2>
+      <p id="partners-subtitle">We value the organizations that share our commitment to community wellbeing.</p>
+    </div>
+    <article class="partner-card">
+      <a class="partner-link" href="https://www.give-africa.org/" target="_blank" rel="noopener noreferrer" aria-label="Visit Give Africa website">
+        <img id="partner-give-africa-logo" src="logo/give-africa.png" alt="Give Africa logo">
+        <h3 id="partner-give-africa-name">Give Africa</h3>
+        <span class="partner-website" id="partner-website-label">Visit website</span>
+      </a>
+    </article>
   </div>
 </section>
 
@@ -1320,7 +1352,7 @@ const productDetails = {
 
 const translations = {
   en: {
-    nav: { home:'Home', about:'About Us', services:'Our Services', products:'Products', why:'Why us', quality:'Quality', achievements:'Achievements', contact:'Contact Us', cta:'Book a consultation' },
+    nav: { home:'Home', about:'About Us', services:'Our Services', products:'Products', why:'Why us', quality:'Quality', achievements:'Achievements', partners:'Partners', contact:'Contact Us', cta:'Book a consultation' },
     hero: {
       title:'#Preventing and Managing NCDs <span>#Building Healthier Lives.</span>',
       lead:'Elwell Hub is an NCDs Management Centre in Rwanda dedicated to preventing and managing non-communicable diseases through evidence-based nutrition interventions, personalized dietary guidance, and healthy lifestyle practices. We empower individuals and communities to make informed health decisions, improve their nutritional well-being, and achieve healthier lives.',
@@ -1381,6 +1413,13 @@ const translations = {
         ['Halal & Kosher Certified','Products meet ethical, clean, and faith-compliant manufacturing principles for customers worldwide.']
       ]
     },
+    partners: {
+      kicker:'Working together',
+      title:'Our Partners',
+      subtitle:'We value the organizations that share our commitment to community wellbeing.',
+      giveAfrica:'Give Africa',
+      website:'Visit website'
+    },
     contact: {
       title:'Need advice before ordering?',
       text:'Message us on WhatsApp at +250 788 877 136 to speak with our wellness advisor or arrange free delivery anywhere in Rwanda.',
@@ -1406,7 +1445,7 @@ const translations = {
     waPrefix:'Hello Elwell Hub, I would like to order '
   },
   rw: {
-    nav: { home:'Ahabanza', about:'Abo turi bo', services:'Serivisi zacu', products:'Ibicuruzwa', why:'Kuki Elwell Hub', quality:'Ubwiza', achievements:'Ibyagezweho', contact:'Twandikire', cta:'Bika ubujyanama' },
+    nav: { home:'Ahabanza', about:'Abo turi bo', services:'Serivisi zacu', products:'Ibicuruzwa', why:'Kuki Elwell Hub', quality:'Ubwiza', achievements:'Ibyagezweho', partners:'Abafatanyabikorwa', contact:'Twandikire', cta:'Bika ubujyanama' },
     hero: {
       title:'#Gukumira no gucunga indwara zitandura (NCDs) <span>#Kubaka ubuzima bwiza.</span>',
       lead:'Elwell Hub ni ikigo cyo mu Rwanda gishinzwe gucunga indwara zitandura (NCDs). Dufasha gukumira no gucunga izi ndwara binyuze mu nama z’imirire zishingiye ku bumenyi, ubujyanama bw’imirire bwihariye no guteza imbere imibereho myiza. Dufasha abantu n’imiryango gufata ibyemezo biboneye ku buzima, kunoza imirire no kugira ubuzima bwiza.',
@@ -1467,6 +1506,13 @@ const translations = {
         ['Halal & Kosher Certified','Ibicuruzwa bikorerwa hakurikijwe amahame meza, asukuye kandi yubahiriza imyemerere itandukanye.']
       ]
     },
+    partners: {
+      kicker:'Dufatanyije',
+      title:'Abafatanyabikorwa Bacu',
+      subtitle:'Dushima imiryango dusangiye intego yo guteza imbere imibereho myiza y’abaturage.',
+      giveAfrica:'Give Africa',
+      website:'Sura urubuga'
+    },
     contact: {
       title:'Ukeneye ubujyanama ku mirire mbere yo gutumiza?',
       text:'Twandikire kuri WhatsApp +250 788 877 136 kugira ngo uvugane n’umujyanama wacu w’imirire cyangwa utegure uko wakwakira ibyo watumije ku buntu mu Rwanda hose.',
@@ -1518,6 +1564,7 @@ function applyLanguage(lang){
   document.getElementById('nav-services').textContent = translations[lang].nav.services;
   document.getElementById('nav-quality').textContent = translations[lang].nav.quality;
   document.getElementById('nav-achievements').textContent = translations[lang].nav.achievements;
+  document.getElementById('nav-partners').textContent = translations[lang].nav.partners;
   document.getElementById('nav-contact').textContent = translations[lang].nav.contact;
   document.getElementById('nav-cta').textContent = translations[lang].nav.cta;
   document.getElementById('float-consult-label').textContent = translations[lang].floatContact;
@@ -1576,6 +1623,13 @@ function applyLanguage(lang){
     document.getElementById(`quality-${index + 1}-title`).textContent = card[0];
     document.getElementById(`quality-${index + 1}-text`).textContent = card[1];
   });
+
+  document.getElementById('partners-kicker').textContent = translations[lang].partners.kicker;
+  document.getElementById('partners-title').textContent = translations[lang].partners.title;
+  document.getElementById('partners-subtitle').textContent = translations[lang].partners.subtitle;
+  document.getElementById('partner-give-africa-name').textContent = translations[lang].partners.giveAfrica;
+  document.getElementById('partner-give-africa-logo').alt = `${translations[lang].partners.giveAfrica} logo`;
+  document.getElementById('partner-website-label').textContent = translations[lang].partners.website;
 
   document.getElementById('contact-title').textContent = translations[lang].contact.title;
   document.getElementById('contact-text').textContent = translations[lang].contact.text;
